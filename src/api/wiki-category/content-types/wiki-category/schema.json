@@ -1,0 +1,118 @@
+{
+  "kind": "collectionType",
+  "collectionName": "wiki_categories",
+  "info": {
+    "singularName": "wiki-category",
+    "pluralName": "wiki-categories",
+    "displayName": "Wiki Category",
+    "description": "Categories and sub-categories for organizing platform wiki resources (for example: Academics > Mathematics)."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    },
+    "collaborator": {
+      "type": "enumeration",
+      "enum": [
+        "MACL",
+        "Jazbaa"
+      ]
+    },
+    "parent": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::wiki-category.wiki-category",
+      "inversedBy": "children"
+    },
+    "children": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::wiki-category.wiki-category",
+      "mappedBy": "parent"
+    },
+    "resources": {
+      "type": "relation",
+      "relation": "oneToMany",
+      "target": "api::platform-resource.platform-resource",
+      "mappedBy": "category"
+    }
+  },
+  "config": {
+    "metadatas": {
+      "name": {
+        "edit": {
+          "label": "Category Name",
+          "description": "Display name of this category (for example: Academics, Hostels, Clubs).",
+          "placeholder": "e.g. Academics",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Category Name",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "collaborator": {
+        "edit": {
+          "label": "Collaborator",
+          "description": "Optional partner organization or group associated with this category (MACL or Jazbaa). Leave blank if not applicable.",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Collaborator",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "parent": {
+        "edit": {
+          "label": "Parent Category",
+          "description": "Optional parent category if this is a sub-category (for example, choose Academics as the parent of Mathematics). Leave blank for top-level categories.",
+          "visible": true,
+          "editable": true,
+          "mainField": "name"
+        },
+        "list": {
+          "label": "Parent Category",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "children": {
+        "edit": {
+          "label": "Sub-categories",
+          "description": "Child categories nested under this category.",
+          "visible": true,
+          "editable": true,
+          "mainField": "name"
+        },
+        "list": {
+          "label": "Sub-categories",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "resources": {
+        "edit": {
+          "label": "Resources",
+          "description": "Platform resources filed under this category.",
+          "visible": true,
+          "editable": true,
+          "mainField": "name"
+        },
+        "list": {
+          "label": "Resources",
+          "searchable": false,
+          "sortable": false
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,33 @@
+{
+  "collectionName": "components_resource_resource_tags",
+  "info": {
+    "displayName": "Resource Tag",
+    "icon": "tag",
+    "description": "A short keyword or label used to tag and group resources."
+  },
+  "options": {},
+  "attributes": {
+    "name": {
+      "type": "string",
+      "required": true
+    }
+  },
+  "config": {
+    "metadatas": {
+      "name": {
+        "edit": {
+          "label": "Tag Name",
+          "description": "A short keyword or topic label for this resource (for example: Syllabus, Forms, Calculus).",
+          "placeholder": "e.g. Syllabus",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Tag Name",
+          "searchable": true,
+          "sortable": true
+        }
+      }
+    }
+  }
+}

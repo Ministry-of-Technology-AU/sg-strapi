@@ -4,7 +4,8 @@
   "info": {
     "singularName": "platform-resource",
     "pluralName": "platform-resources",
-    "displayName": "Platform Resources"
+    "displayName": "Platform Resource",
+    "description": "External links or written Markdown guides shared on the platform wiki."
   },
   "options": {
     "draftAndPublish": true
@@ -15,28 +16,112 @@
       "type": "string",
       "required": true
     },
-    "last_updated": {
-      "type": "date",
-      "required": true,
-      "unique": false
+    "submittedBy": {
+      "type": "string",
+      "required": true
+    },
+    "tags": {
+      "type": "component",
+      "repeatable": true,
+      "component": "resource.resource-tag"
     },
     "link": {
-      "type": "string",
-      "unique": true,
-      "required": false
+      "type": "text"
     },
     "content": {
-      "type": "customField",
-      "options": {
-        "preset": "toolbarBaloon"
-      },
-      "customField": "plugin::ckeditor5.CKEditor"
+      "type": "richtext"
     },
     "category": {
       "type": "relation",
       "relation": "manyToOne",
-      "target": "api::resource-category.resource-category",
-      "inversedBy": "platform_resources"
+      "target": "api::wiki-category.wiki-category",
+      "inversedBy": "resources"
+    }
+  },
+  "config": {
+    "metadatas": {
+      "name": {
+        "edit": {
+          "label": "Resource Name",
+          "description": "Clear, descriptive title for this resource (for example: Course Registration Guide).",
+          "placeholder": "e.g. Course Registration Guide",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Resource Name",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "submittedBy": {
+        "edit": {
+          "label": "Submitted By",
+          "description": "Name or email of the person, club, or team who contributed this resource.",
+          "placeholder": "e.g. Tech Ministry",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Submitted By",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "tags": {
+        "edit": {
+          "label": "Tags",
+          "description": "Optional keywords to help users search and filter for this resource.",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Tags",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "link": {
+        "edit": {
+          "label": "External Link",
+          "description": "URL to an external document or webpage. Fill in EITHER External Link OR Written Content, not both.",
+          "placeholder": "https://...",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "External Link",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "content": {
+        "edit": {
+          "label": "Written Content (Markdown)",
+          "description": "Write a guide or note directly in Markdown. Fill in EITHER Written Content OR External Link, not both.",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Written Content",
+          "searchable": false,
+          "sortable": false
+        }
+      },
+      "category": {
+        "edit": {
+          "label": "Wiki Category",
+          "description": "The Wiki Category this resource belongs to.",
+          "visible": true,
+          "editable": true,
+          "mainField": "name"
+        },
+        "list": {
+          "label": "Wiki Category",
+          "searchable": true,
+          "sortable": true
+        }
+      }
     }
   }
 }
