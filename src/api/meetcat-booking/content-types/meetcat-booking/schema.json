@@ -1,0 +1,67 @@
+{
+  "kind": "collectionType",
+  "collectionName": "meetcat_bookings",
+  "info": {
+    "singularName": "meetcat-booking",
+    "pluralName": "meetcat-bookings",
+    "displayName": "MeetCat Booking",
+    "description": "Slot bookings for MeetCat Slots"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "uid": {
+      "type": "string",
+      "required": true,
+      "unique": true
+    },
+    "page": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::when2meet.when2meet-draft"
+    },
+    "start": {
+      "type": "datetime",
+      "required": true
+    },
+    "end": {
+      "type": "datetime",
+      "required": true
+    },
+    "booker": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "plugin::users-permissions.user"
+    },
+    "booker_email": {
+      "type": "email",
+      "required": true
+    },
+    "booker_name": {
+      "type": "string"
+    },
+    "answers": {
+      "type": "json"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "confirmed",
+        "cancelled"
+      ],
+      "default": "confirmed"
+    },
+    "google_event_id": {
+      "type": "string"
+    },
+    "cancelled_by": {
+      "type": "enumeration",
+      "enum": [
+        "booker",
+        "owner"
+      ]
+    }
+  }
+}

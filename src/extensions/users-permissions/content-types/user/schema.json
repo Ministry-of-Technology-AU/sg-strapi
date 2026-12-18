@@ -267,6 +267,9 @@
     },
     "gym_logs": {
       "type": "json"
+    },
+    "integrations": {
+      "type": "json"
     }
   }
 }
