@@ -20,19 +20,15 @@ module.exports = {
     const cmPlugin = strapi.plugin('content-manager');
     if (!cmPlugin) return;
 
+    const ctService = cmPlugin.service('content-types');
+    const compService = cmPlugin.service('components');
     const targets = [
-      {
-        service: cmPlugin.service('content-types'),
-        model: strapi.contentTypes['api::wiki-category.wiki-category'],
-      },
-      {
-        service: cmPlugin.service('content-types'),
-        model: strapi.contentTypes['api::platform-resource.platform-resource'],
-      },
-      {
-        service: cmPlugin.service('components'),
-        model: strapi.components['resource.resource-tag'],
-      },
+      ...Object.values(strapi.contentTypes)
+        .filter((model) => model?.config?.metadatas)
+        .map((model) => ({ service: ctService, model })),
+      ...Object.values(strapi.components)
+        .filter((model) => model?.config?.metadatas)
+        .map((model) => ({ service: compService, model })),
     ];
 
     for (const { service, model } of targets) {

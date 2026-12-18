@@ -5,7 +5,7 @@
     "singularName": "intercollegiate-event",
     "pluralName": "intercollegiate-events",
     "displayName": "Intercollegiate Event",
-    "description": ""
+    "description": "Events hosted by other colleges and universities (fests, competitions, seminars, and conferences) open for student participation."
   },
   "options": {
     "draftAndPublish": true
@@ -31,9 +31,6 @@
       "type": "string"
     },
     "form_link": {
-      "type": "string"
-    },
-    "tags": {
       "type": "string"
     },
     "college_name": {
@@ -67,6 +64,186 @@
     },
     "description": {
       "type": "richtext"
+    }
+  },
+  "config": {
+    "metadatas": {
+      "event_title": {
+        "edit": {
+          "label": "Event Title",
+          "description": "Official name of the event or fest (for example: Mood Indigo, Crossroads).",
+          "placeholder": "e.g. Mood Indigo",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Event Title",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "from": {
+        "edit": {
+          "label": "Start Date",
+          "description": "First day of the event.",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Start Date",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "to": {
+        "edit": {
+          "label": "End Date",
+          "description": "Last day of the event (use the same date as Start Date for a single-day event).",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "End Date",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "deadline": {
+        "edit": {
+          "label": "Registration Deadline",
+          "description": "Last date and time to register or submit an application.",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Registration Deadline",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "short_description": {
+        "edit": {
+          "label": "Short Summary",
+          "description": "Brief 1-2 sentence overview shown on event cards and previews.",
+          "placeholder": "One or two sentences summarizing the event...",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Short Summary",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "website_link": {
+        "edit": {
+          "label": "Event Website",
+          "description": "Link to the official event webpage or information brochure, if available.",
+          "placeholder": "https://...",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Event Website",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "form_link": {
+        "edit": {
+          "label": "Registration Form Link",
+          "description": "Direct link to the sign-up or registration form for participants.",
+          "placeholder": "https://...",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Registration Form Link",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "college_name": {
+        "edit": {
+          "label": "Host College / University",
+          "description": "Name of the college or university organizing the event.",
+          "placeholder": "e.g. IIT Bombay",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Host College / University",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "event_type": {
+        "edit": {
+          "label": "Event Type",
+          "description": "Format of the event: fest, single_event, seminar, or conference.",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Event Type",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "image_url": {
+        "edit": {
+          "label": "Poster / Cover Image URL",
+          "description": "Direct image link for the event poster or banner. A default image is filled in automatically if left unchanged.",
+          "placeholder": "https://...",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Poster / Cover Image URL",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "category": {
+        "edit": {
+          "label": "Category",
+          "description": "Main domain of the event: sports, academic, cultural, tech, or other.",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Category",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "location": {
+        "edit": {
+          "label": "Location / Venue",
+          "description": "City, campus, or venue where the event takes place (or 'Online' if virtual).",
+          "placeholder": "e.g. Mumbai, Maharashtra",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Location / Venue",
+          "searchable": true,
+          "sortable": true
+        }
+      },
+      "description": {
+        "edit": {
+          "label": "Full Description (Markdown)",
+          "description": "Detailed event information such as rules, eligibility, schedule, or prizes (supports Markdown formatting).",
+          "visible": true,
+          "editable": true
+        },
+        "list": {
+          "label": "Full Description",
+          "searchable": false,
+          "sortable": false
+        }
+      }
     }
   }
 }
