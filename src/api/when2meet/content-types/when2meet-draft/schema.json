@@ -24,6 +24,42 @@
         "grid": {
             "type": "json",
             "required": true
+        },
+        "kind": {
+            "type": "enumeration",
+            "enum": [
+                "common_time",
+                "slots"
+            ],
+            "default": "common_time",
+            "required": true
+        },
+        "owner": {
+            "type": "relation",
+            "relation": "manyToOne",
+            "target": "plugin::users-permissions.user"
+        },
+        "slug": {
+            "type": "string",
+            "unique": true
+        },
+        "status": {
+            "type": "enumeration",
+            "enum": [
+                "active",
+                "paused",
+                "closed"
+            ],
+            "default": "active"
+        },
+        "config": {
+            "type": "json"
+        },
+        "linked_source": {
+            "type": "string"
+        },
+        "linked_ref": {
+            "type": "string"
         }
     }
 }
