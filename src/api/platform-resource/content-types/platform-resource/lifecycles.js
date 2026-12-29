@@ -6,10 +6,10 @@ const UID = 'api::platform-resource.platform-resource';
 
 const hasText = (value) => typeof value === 'string' && value.trim() !== '';
 
-const checkExactlyOne = (link, content) => {
-  if (hasText(link) === hasText(content)) {
+const checkAtLeastOne = (link, content) => {
+  if (!hasText(link) && !hasText(content)) {
     throw new ApplicationError(
-      'Please fill in exactly one of External Link or Written Content (not both, and do not leave both empty).'
+      'Please fill in at least one of External Link or Written Content.'
     );
   }
 };
@@ -24,7 +24,7 @@ module.exports = {
   beforeCreate(event) {
     const { data } = event.params;
     normalize(data);
-    checkExactlyOne(data.link, data.content);
+    checkAtLeastOne(data.link, data.content);
   },
 
   async beforeUpdate(event) {
@@ -32,7 +32,7 @@ module.exports = {
     normalize(data);
     // Updates can be partial (e.g. publish only sends publishedAt), so fill in missing fields from the stored row
     const existing = (await strapi.db.query(UID).findOne({ where, select: ['link', 'content'] })) || {};
-    checkExactlyOne(
+    checkAtLeastOne(
       'link' in data ? data.link : existing.link,
       'content' in data ? data.content : existing.content
     );
