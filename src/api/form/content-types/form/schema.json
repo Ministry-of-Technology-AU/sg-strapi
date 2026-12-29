@@ -36,6 +36,10 @@
       "default": "draft",
       "required": true
     },
+    "anonymous": {
+      "type": "boolean",
+      "default": false
+    },
     "start_date": {
       "type": "datetime"
     },

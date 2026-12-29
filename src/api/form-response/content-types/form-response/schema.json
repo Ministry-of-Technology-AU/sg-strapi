@@ -24,8 +24,11 @@
       "target": "plugin::users-permissions.user"
     },
     "respondent_email": {
-      "type": "email",
-      "required": true
+      "type": "email"
+    },
+    "respondent_hash": {
+      "type": "string",
+      "unique": true
     },
     "data": {
       "type": "json",

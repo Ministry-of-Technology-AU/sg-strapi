@@ -1,0 +1,39 @@
+{
+  "kind": "collectionType",
+  "collectionName": "organisation_email_connections",
+  "info": {
+    "singularName": "organisation-email-connection",
+    "pluralName": "organisation-email-connections",
+    "displayName": "Organisation Email Connection",
+    "description": "Server-only Google email OAuth connections for organisations"
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "organisation": {
+      "type": "relation",
+      "relation": "oneToOne",
+      "target": "api::organisation.organisation"
+    },
+    "email": {
+      "type": "string"
+    },
+    "encrypted_refresh_token": {
+      "type": "text"
+    },
+    "connected_at": {
+      "type": "datetime"
+    },
+    "status": {
+      "type": "enumeration",
+      "enum": [
+        "connected",
+        "revoked"
+      ],
+      "default": "connected",
+      "required": true
+    }
+  }
+}
